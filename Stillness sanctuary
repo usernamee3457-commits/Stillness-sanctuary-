@@ -1,0 +1,1366 @@
+index.html
+<!doctype html>
+<html lang="en" data-theme="twilight">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181C1B">
+  <title>Stillness Sanctuary — a softer moment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #181C1B;
+      --surface: #202624;
+      --surface-raised: #272e2b;
+      --text: #E6DDD0;
+      --muted: #a8b0a9;
+      --primary: #8FA89B;
+      --accent: #D9A773;
+      --line: #39423e;
+      --shadow: 0 20px 60px #080b0a55;
+      --radius: 28px;
+      --ease: cubic-bezier(.4, 0, .2, 1)
+    }
+
+    html[data-theme="morning"] {
+      color-scheme: light;
+      --bg: #F5F1EB;
+      --surface: #fffaf3;
+      --surface-raised: #eee8de;
+      --text: #38332E;
+      --muted: #77736c;
+      --primary: #6B8E78;
+      --accent: #C78D75;
+      --line: #e3dbd0;
+      --shadow: 0 20px 60px #65574515
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.65 'Plus Jakarta Sans', sans-serif;
+      transition: background 1s var(--ease), color 1s var(--ease)
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit
+    }
+
+    button {
+      color: inherit;
+      cursor: pointer
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px
+    }
+
+    button:disabled {
+      cursor: default;
+      opacity: .55
+    }
+
+    .shell {
+      width: min(1120px, calc(100% - 40px));
+      margin: auto
+    }
+
+    .topbar {
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      text-decoration: none
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 16px;
+      background: var(--surface-raised);
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      font-size: 22px
+    }
+
+    .brand-name {
+      font: 500 19px 'Fraunces', serif;
+      letter-spacing: .01em
+    }
+
+    .brand-kicker {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: .14em;
+      text-transform: uppercase
+    }
+
+    .theme-toggle,
+    .quiet-button,
+    .pill-button,
+    .tab,
+    .preset,
+    .slider-reset {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 999px;
+      transition: all .7s var(--ease)
+    }
+
+    .theme-toggle {
+      padding: 10px 16px;
+      font-size: 12px
+    }
+
+    .theme-toggle:hover,
+    .quiet-button:hover,
+    .pill-button:hover,
+    .preset:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px)
+    }
+
+    .hero {
+      padding: 66px 0 45px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 30px
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 700
+    }
+
+    .hero h1 {
+      max-width: 690px;
+      margin: 13px 0 13px;
+      font: 400 clamp(42px, 7vw, 74px)/1.02 'Fraunces', serif;
+      letter-spacing: -.035em
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--primary)
+    }
+
+    .hero p {
+      max-width: 550px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    .hero-note {
+      color: var(--muted);
+      font-size: 11px;
+      max-width: 180px;
+      text-align: right;
+      padding-bottom: 4px
+    }
+
+    .activity-nav {
+      display: flex;
+      gap: 8px;
+      overflow: auto;
+      padding: 4px 2px 16px;
+      scrollbar-width: none
+    }
+
+    .activity-nav::-webkit-scrollbar {
+      display: none
+    }
+
+    .tab {
+      padding: 10px 16px;
+      white-space: nowrap;
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .tab[aria-selected="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--bg)
+    }
+
+    .activity {
+      display: none;
+      animation: appear .65s var(--ease) both
+    }
+
+    .activity.active {
+      display: block
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(10px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(22px, 4vw, 42px);
+      box-shadow: var(--shadow);
+      transition: background .8s var(--ease), border-color .8s var(--ease)
+    }
+
+    .panel-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-start;
+      margin-bottom: 24px
+    }
+
+    .panel h2 {
+      font: 400 clamp(27px, 4vw, 38px)/1.15 'Fraunces', serif;
+      margin: 3px 0 8px
+    }
+
+    .panel-heading p,
+    .helper {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .breath-layout {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 25px;
+      align-items: center
+    }
+
+    .breath-stage {
+      min-height: 390px;
+      border-radius: 24px;
+      background: radial-gradient(ellipse at 50% 48%, color-mix(in srgb, var(--primary) 15%, var(--surface)), var(--surface) 70%);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden
+    }
+
+    .orb-wrap {
+      height: 250px;
+      width: 250px;
+      display: grid;
+      place-items: center;
+      position: relative
+    }
+
+    .orb {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--primary) 80%, var(--text)), var(--primary) 50%, color-mix(in srgb, var(--primary) 54%, var(--bg)));
+      box-shadow: 0 0 50px color-mix(in srgb, var(--primary) 30%, transparent), inset -15px -20px 38px #18211c55;
+      transform: scale(.82);
+      transition: transform 4s var(--ease), box-shadow 2s var(--ease);
+      animation: orb-breathe 12s var(--ease) infinite;
+      animation-play-state: paused
+    }
+
+    .orb.breathing {
+      animation-play-state: running
+    }
+
+    .orb.phase-hold {
+      animation: none;
+      transform: scale(1.06)
+    }
+
+    .orb.phase-exhale {
+      animation: none;
+      transform: scale(.78);
+      transition-duration: 6s
+    }
+
+    .orb.phase-rest {
+      animation: none;
+      transform: scale(.78);
+      transition-duration: 3s
+    }
+
+    .orb.phase-inhale {
+      animation: none;
+      transform: scale(1.06);
+      transition-duration: 4s
+    }
+
+    @keyframes orb-breathe {
+
+      0%,
+      100% {
+        transform: scale(.78)
+      }
+
+      50% {
+        transform: scale(1.08)
+      }
+    }
+
+    .orb-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+      animation: ring 8s var(--ease) infinite;
+      animation-play-state: paused
+    }
+
+    .orb.breathing~.orb-ring {
+      animation-play-state: running
+    }
+
+    @keyframes ring {
+
+      0%,
+      100% {
+        transform: scale(.88);
+        opacity: .3
+      }
+
+      50% {
+        transform: scale(1.12);
+        opacity: .7
+      }
+    }
+
+    .phase-label {
+      position: absolute;
+      bottom: 20px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font: 400 21px 'Fraunces', serif
+    }
+
+    .breath-controls {
+      display: grid;
+      gap: 16px
+    }
+
+    .control-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      color: var(--muted);
+      margin-bottom: 7px
+    }
+
+    .presets {
+      display: grid;
+      gap: 7px
+    }
+
+    .preset {
+      padding: 11px 13px;
+      text-align: left;
+      border-radius: 15px;
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .preset.active {
+      border-color: var(--primary);
+      color: var(--text);
+      background: color-mix(in srgb, var(--primary) 12%, var(--surface))
+    }
+
+    .preset small {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px
+    }
+
+    .control-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap
+    }
+
+    .primary-button {
+      border: 0;
+      background: var(--primary);
+      color: var(--bg);
+      border-radius: 999px;
+      padding: 12px 21px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: all .7s var(--ease)
+    }
+
+    .primary-button:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px)
+    }
+
+    .quiet-button {
+      padding: 11px 16px;
+      font-size: 11px
+    }
+
+    .inline-check {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 11px
+    }
+
+    .inline-check input {
+      accent-color: var(--primary)
+    }
+
+    .release-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px
+    }
+
+    .subpanel {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--surface-raised);
+      padding: 23px
+    }
+
+    .subpanel h3 {
+      font: 400 24px 'Fraunces', serif;
+      margin: 0 0 5px
+    }
+
+    .subpanel>p {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 0 0 16px
+    }
+
+    .thought-input {
+      width: 100%;
+      min-height: 92px;
+      resize: vertical;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 12px;
+      font-size: 12px
+    }
+
+    .drift-scene {
+      height: 130px;
+      margin: 14px 0 12px;
+      border-radius: 18px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 10%, var(--surface)), color-mix(in srgb, var(--primary) 20%, var(--surface)))
+    }
+
+    .drift-scene:after {
+      content: "";
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      height: 1px;
+      bottom: 29px;
+      background: color-mix(in srgb, var(--primary) 36%, transparent)
+    }
+
+    .leaf {
+      position: absolute;
+      left: 50%;
+      top: 41px;
+      transform: translateX(-50%) rotate(-25deg);
+      width: 110px;
+      min-height: 45px;
+      padding: 10px 12px 10px 20px;
+      border-radius: 100% 8% 100% 8%;
+      background: color-mix(in srgb, var(--primary) 55%, var(--surface-raised));
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font: 400 11px 'Fraunces', serif;
+      box-shadow: 0 6px 18px #1113;
+      transition: opacity 3s var(--ease), transform 5s var(--ease)
+    }
+
+    .leaf:empty:before {
+      content: "a thought, held gently";
+      opacity: .65
+    }
+
+    .leaf.drifting {
+      transform: translate(170px, -75px) rotate(25deg);
+      opacity: 0
+    }
+
+    .ripple {
+      position: absolute;
+      left: 50%;
+      bottom: 19px;
+      width: 15px;
+      height: 9px;
+      border: 1px solid var(--primary);
+      border-radius: 50%;
+      opacity: 0;
+      transform: translateX(-50%) scale(.5)
+    }
+
+    .ripple.show {
+      animation: ripple 2.7s var(--ease) both
+    }
+
+    @keyframes ripple {
+      0% {
+        opacity: .8;
+        transform: translateX(-50%) scale(.4)
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateX(-50%) scale(9, 3)
+      }
+    }
+
+    .ground-title {
+      font-size: 12px;
+      color: var(--primary);
+      margin-bottom: 12px
+    }
+
+    .ground-card {
+      min-height: 145px;
+      padding: 20px;
+      border-radius: 16px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: opacity .45s var(--ease), transform .45s var(--ease)
+    }
+
+    .ground-card.fading {
+      opacity: 0;
+      transform: translateY(7px)
+    }
+
+    .ground-card strong {
+      font: 400 25px 'Fraunces', serif
+    }
+
+    .ground-card span {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .ground-dots {
+      display: flex;
+      gap: 7px;
+      margin: 14px 0
+    }
+
+    .ground-dots i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--line);
+      transition: background .5s var(--ease)
+    }
+
+    .ground-dots i.done {
+      background: var(--primary)
+    }
+
+    .sound-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px
+    }
+
+    .sound-card {
+      padding: 19px;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      background: var(--surface-raised)
+    }
+
+    .sound-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px
+    }
+
+    .sound-card h3 {
+      margin: 0;
+      font: 400 20px 'Fraunces', serif
+    }
+
+    .sound-card p {
+      font-size: 10px;
+      color: var(--muted);
+      margin: 3px 0 12px
+    }
+
+    .sound-icon {
+      width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--surface);
+      color: var(--primary);
+      font-size: 16px
+    }
+
+    .sound-card input[type=range] {
+      width: 100%;
+      height: 4px;
+      accent-color: var(--primary);
+      cursor: pointer
+    }
+
+    .sound-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 17px;
+      padding-top: 17px;
+      border-top: 1px solid var(--line)
+    }
+
+    .master-state {
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    .journal-layout {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 20px
+    }
+
+    .journal-input {
+      width: 100%;
+      min-height: 270px;
+      resize: vertical;
+      background: var(--surface-raised);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      padding: 20px;
+      font-size: 13px;
+      line-height: 1.8;
+      transition: opacity 1s var(--ease)
+    }
+
+    .journal-input::placeholder,
+    .thought-input::placeholder {
+      color: var(--muted);
+      opacity: .8
+    }
+
+    .journal-input.fade {
+      opacity: 0
+    }
+
+    .journal-side {
+      display: flex;
+      flex-direction: column;
+      gap: 12px
+    }
+
+    .prompt-box {
+      flex: 1;
+      padding: 18px;
+      border-radius: 19px;
+      background: var(--surface-raised)
+    }
+
+    .prompt-box .eyebrow {
+      font-size: 9px
+    }
+
+    .prompt-box p {
+      font: 400 21px/1.35 'Fraunces', serif;
+      margin: 13px 0 0
+    }
+
+    .journal-status {
+      min-height: 18px;
+      font-size: 10px;
+      color: var(--muted)
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 29px 2px 42px;
+      color: var(--muted);
+      font-size: 10px
+    }
+
+    .footer span:last-child {
+      text-align: right
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0
+    }
+
+    @media(max-width:760px) {
+      .hero {
+        padding: 45px 0 32px;
+        grid-template-columns: 1fr
+      }
+
+      .hero-note {
+        text-align: left;
+        max-width: unset
+      }
+
+      .breath-layout,
+      .journal-layout {
+        grid-template-columns: 1fr
+      }
+
+      .breath-controls {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .breath-controls>.control-row {
+        grid-column: 1/-1
+      }
+
+      .breath-stage {
+        min-height: 340px
+      }
+
+      .journal-side {
+        display: grid;
+        grid-template-columns: 1fr 1fr
+      }
+
+      .prompt-box {
+        min-height: 130px
+      }
+
+      .release-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media(max-width:520px) {
+      .shell {
+        width: min(100% - 28px, 1120px)
+      }
+
+      .topbar {
+        height: 72px
+      }
+
+      .brand-kicker {
+        font-size: 8px
+      }
+
+      .brand-name {
+        font-size: 16px
+      }
+
+      .brand-mark {
+        width: 36px;
+        height: 36px
+      }
+
+      .theme-toggle {
+        font-size: 10px;
+        padding: 9px 11px
+      }
+
+      .hero {
+        padding: 37px 0 27px
+      }
+
+      .hero h1 {
+        font-size: 47px
+      }
+
+      .panel {
+        padding: 19px;
+        border-radius: 23px
+      }
+
+      .panel-heading {
+        margin-bottom: 17px
+      }
+
+      .activity-nav {
+        margin-right: -14px
+      }
+
+      .tab {
+        padding: 9px 13px;
+        font-size: 11px
+      }
+
+      .breath-stage {
+        min-height: 300px
+      }
+
+      .orb-wrap {
+        transform: scale(.82)
+      }
+
+      .breath-controls {
+        grid-template-columns: 1fr
+      }
+
+      .sound-grid {
+        grid-template-columns: 1fr
+      }
+
+      .journal-side {
+        grid-template-columns: 1fr
+      }
+
+      .journal-input {
+        min-height: 220px
+      }
+
+      .footer {
+        flex-direction: column
+      }
+
+      .footer span:last-child {
+        text-align: left
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      *:before,
+      *:after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+  <header class="topbar shell"><a class="brand" href="#top" aria-label="Stillness Sanctuary home"><span class="brand-mark" aria-hidden="true">◌</span><span><span class="brand-name">Stillness Sanctuary</span><span class="brand-kicker" style="display:block">A softer moment</span></span></a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to Morning Mist theme">☼ &nbsp;Morning Mist</button></header>
+  <main class="shell" id="top">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">A quiet place to land</div>
+        <h1>Let the day<br><em>settle softly.</em></h1>
+        <p>Take one small moment for yourself. Breathe, notice what’s here, and let everything else wait.</p>
+      </div>
+      <div class="hero-note">Move at your own pace.<br>There’s nothing to get right.</div>
+    </section>
+    <nav class="activity-nav" role="tablist" aria-label="Relaxation activities"><button class="tab" role="tab" aria-selected="true" aria-controls="breath" id="tab-breath" data-tab="breath">01 &nbsp; Breathe</button><button class="tab" role="tab" aria-selected="false" aria-controls="release" id="tab-release" data-tab="release">02 &nbsp; Let go & ground</button><button class="tab" role="tab" aria-selected="false" aria-controls="soundscape" id="tab-soundscape" data-tab="soundscape">03 &nbsp; Soundscape</button><button class="tab" role="tab" aria-selected="false" aria-controls="journal" id="tab-journal" data-tab="journal">04 &nbsp; Unwind</button></nav>
+    <section class="activity active" id="breath" role="tabpanel" aria-labelledby="tab-breath">
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <div class="eyebrow">Find your rhythm</div>
+            <h2>Guided breathwork</h2>
+            <p>Let the orb set an easy pace. Follow along only for as long as feels comfortable.</p>
+          </div>
+        </div>
+        <div class="breath-layout">
+          <div class="breath-stage" aria-live="polite">
+            <div class="orb-wrap">
+              <div class="orb" id="orb"></div>
+              <div class="orb-ring" aria-hidden="true"></div>
+              <div class="phase-label" id="phase-label">Ready when you are</div>
+            </div>
+          </div>
+          <div class="breath-controls">
+            <div>
+              <div class="control-label">Choose a practice</div>
+              <div class="presets"><button class="preset active" data-preset="box" type="button">Box Breathing<small>Steady · 4–4–4–4</small></button><button class="preset" data-preset="sleep" type="button">4–7–8 Wind-Down<small>Unhurried · 4–7–8</small></button><button class="preset" data-preset="sigh" type="button">Physiological Sigh<small>Double inhale · long exhale</small></button></div>
+            </div>
+            <div class="control-row"><button class="primary-button" id="breath-start" type="button">Begin breathing</button><button class="quiet-button" id="breath-stop" type="button" hidden>Pause</button></div><label class="inline-check"><input type="checkbox" id="bowl-cues"> Gentle bowl cue on phase changes</label>
+            <p class="helper">No need to force or hold a breath. Return to your natural rhythm whenever you like.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="activity" id="release" role="tabpanel" aria-labelledby="tab-release" hidden>
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <div class="eyebrow">Set something down</div>
+            <h2>Release &amp; ground</h2>
+            <p>Offer a thought a moment of space, then gently notice the room around you.</p>
+          </div>
+        </div>
+        <div class="release-grid">
+          <article class="subpanel">
+            <h3>Let it drift</h3>
+            <p>Write down a thought you’re ready to loosen your grip on. It stays right here, with you.</p><label class="sr-only" for="thought-input">A thought to release</label><textarea id="thought-input" class="thought-input" maxlength="90" placeholder="A small thought, or just a word…"></textarea>
+            <div class="drift-scene" aria-label="A thought drifting gently across water">
+              <div class="leaf" id="leaf"></div>
+              <div class="ripple" id="ripple"></div>
+            </div><button class="primary-button" id="drift-button" type="button">Let it drift</button><span class="helper" id="drift-status" aria-live="polite" style="margin-left:10px"></span>
+          </article>
+          <article class="subpanel">
+            <h3>A sensory walk</h3>
+            <p>There’s no need to hurry. Find what you can, one sense at a time.</p>
+            <div class="ground-title" id="ground-step">Step 1 of 5</div>
+            <div class="ground-card" id="ground-card" aria-live="polite"><strong id="ground-count">5 things you see</strong><span id="ground-prompt">Notice colors, shapes, or a patch of light.</span></div>
+            <div class="ground-dots" id="ground-dots" aria-hidden="true"></div>
+            <div class="control-row" style="margin-top:14px"><button class="quiet-button" id="ground-back" type="button" disabled>Back</button><button class="primary-button" id="ground-next" type="button">Next sense</button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="activity" id="soundscape" role="tabpanel" aria-labelledby="tab-soundscape" hidden>
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <div class="eyebrow">A little atmosphere</div>
+            <h2>Ambient soundscape</h2>
+            <p>Layer soft, locally generated sounds. Start low and find a comfortable listening level.</p>
+          </div>
+        </div>
+        <div class="sound-grid">
+          <article class="sound-card" data-sound="rain">
+            <div class="sound-card-top">
+              <div>
+                <h3>Soft Rain</h3>
+                <p>A fine, gentle patter</p>
+              </div><span class="sound-icon" aria-hidden="true">⌁</span>
+            </div><label class="sr-only" for="volume-rain">Soft rain volume</label><input id="volume-rain" data-volume="rain" type="range" min="0" max="100" value="0">
+          </article>
+          <article class="sound-card" data-sound="brown">
+            <div class="sound-card-top">
+              <div>
+                <h3>Warm Brown Noise</h3>
+                <p>A low, even hush</p>
+              </div><span class="sound-icon" aria-hidden="true">◒</span>
+            </div><label class="sr-only" for="volume-brown">Brown noise volume</label><input id="volume-brown" data-volume="brown" type="range" min="0" max="100" value="0">
+          </article>
+          <article class="sound-card" data-sound="ocean">
+            <div class="sound-card-top">
+              <div>
+                <h3>Distant Ocean</h3>
+                <p>Slow, rolling waves</p>
+              </div><span class="sound-icon" aria-hidden="true">≋</span>
+            </div><label class="sr-only" for="volume-ocean">Ocean volume</label><input id="volume-ocean" data-volume="ocean" type="range" min="0" max="100" value="0">
+          </article>
+          <article class="sound-card" data-sound="hearth">
+            <div class="sound-card-top">
+              <div>
+                <h3>Cozy Hearth</h3>
+                <p>A quiet, crackling warmth</p>
+              </div><span class="sound-icon" aria-hidden="true">✧</span>
+            </div><label class="sr-only" for="volume-hearth">Hearth volume</label><input id="volume-hearth" data-volume="hearth" type="range" min="0" max="100" value="0">
+          </article>
+        </div>
+        <div class="sound-actions"><span class="master-state" id="sound-status" aria-live="polite">All sounds are quiet</span><button class="quiet-button" id="mute-sounds" type="button">Fade all out</button></div>
+      </div>
+    </section>
+    <section class="activity" id="journal" role="tabpanel" aria-labelledby="tab-journal" hidden>
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <div class="eyebrow">Clear a little space</div>
+            <h2>Evening brain dump</h2>
+            <p>Let the words land without needing to solve anything right now.</p>
+          </div>
+        </div>
+        <div class="journal-layout">
+          <div><label class="sr-only" for="journal-text">Your private journal entry</label><textarea class="journal-input" id="journal-text" placeholder="Start anywhere. This space belongs to you…"></textarea>
+            <div class="control-row" style="margin-top:13px"><button class="primary-button" id="save-journal" type="button">Save on this device</button><button class="quiet-button" id="clear-journal" type="button">Release &amp; clear</button><span class="journal-status" id="journal-status" aria-live="polite"></span></div>
+          </div>
+          <aside class="journal-side">
+            <div class="prompt-box">
+              <div class="eyebrow">A gentle prompt</div>
+              <p id="journal-prompt">What can safely wait until tomorrow?</p>
+            </div><button class="quiet-button" id="new-prompt" type="button">A different prompt ↗</button>
+            <p class="helper">Saving is optional. Entries stay in this browser on this device. Clear to release without saving.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <footer class="footer"><span>A quiet moment, just for you.</span><span>For personal relaxation and mindfulness; not a medical or mental health treatment device.</span></footer>
+  </main>
+  <script>
+    (() => {
+      const $ = (s, root = document) => root.querySelector(s),
+        $$ = (s, root = document) => [...root.querySelectorAll(s)];
+      const root = document.documentElement;
+      const themeToggle = $('#theme-toggle');
+      themeToggle.addEventListener('click', () => {
+        const morning = root.dataset.theme !== 'morning';
+        root.dataset.theme = morning ? 'morning' : 'twilight';
+        themeToggle.innerHTML = morning ? '☾ &nbsp;Twilight Sanctuary' : '☼ &nbsp;Morning Mist';
+        themeToggle.setAttribute('aria-label', `Switch to ${morning?'Twilight Sanctuary':'Morning Mist'} theme`);
+        document.querySelector('meta[name="theme-color"]').content = morning ? '#F5F1EB' : '#181C1B'
+      });
+      $$('.tab').forEach(tab => tab.addEventListener('click', () => {
+        $$('.tab').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+        $$('.activity').forEach(p => {
+          const active = p.id === tab.dataset.tab;
+          p.classList.toggle('active', active);
+          p.hidden = !active
+        })
+      }));
+      // Guided breathwork
+      const presets = {
+        box: [
+          ['Inhale', 4, 'inhale'],
+          ['Hold', 4, 'hold'],
+          ['Exhale', 4, 'exhale'],
+          ['Rest', 4, 'rest']
+        ],
+        sleep: [
+          ['Inhale', 4, 'inhale'],
+          ['Hold', 7, 'hold'],
+          ['Exhale', 8, 'exhale']
+        ],
+        sigh: [
+          ['Inhale', 2, 'inhale'],
+          ['Second inhale', 2, 'inhale'],
+          ['Long exhale', 6, 'exhale']
+        ]
+      };
+      let preset = 'box',
+        breathing = false,
+        breathTimer = null,
+        phaseIndex = 0,
+        audioContext = null;
+      const orb = $('#orb'),
+        phaseLabel = $('#phase-label'),
+        startBreath = $('#breath-start'),
+        stopBreath = $('#breath-stop');
+      $$('.preset').forEach(btn => btn.addEventListener('click', () => {
+        $$('.preset').forEach(b => b.classList.toggle('active', b === btn));
+        preset = btn.dataset.preset;
+        if (breathing) beginPhase(0)
+      }));
+
+      function gentleTone(frequency = 392, duration = .55) {
+        try {
+          audioContext ||= new(window.AudioContext || window.webkitAudioContext)();
+          if (audioContext.state === 'suspended') audioContext.resume();
+          const osc = audioContext.createOscillator(),
+            gain = audioContext.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(frequency, audioContext.currentTime);
+          gain.gain.setValueAtTime(.0001, audioContext.currentTime);
+          gain.gain.exponentialRampToValueAtTime(.035, audioContext.currentTime + .08);
+          gain.gain.exponentialRampToValueAtTime(.0001, audioContext.currentTime + duration);
+          osc.connect(gain).connect(audioContext.destination);
+          osc.start();
+          osc.stop(audioContext.currentTime + duration + .03)
+        } catch (e) {}
+      }
+
+      function beginPhase(index) {
+        if (!breathing) return;
+        clearTimeout(breathTimer);
+        const phases = presets[preset];
+        phaseIndex = index % phases.length;
+        const [label, seconds, style] = phases[phaseIndex];
+        phaseLabel.textContent = `${label} · ${seconds}`;
+        orb.className = `orb breathing phase-${style}`;
+        if ($('#bowl-cues').checked) gentleTone(style === 'exhale' ? 329 : 392, .45);
+        let remaining = seconds;
+        const tick = () => {
+          if (!breathing) return;
+          remaining--;
+          if (remaining > 0) {
+            phaseLabel.textContent = `${label} · ${remaining}`;
+            breathTimer = setTimeout(tick, 1000)
+          } else beginPhase(index + 1)
+        };
+        breathTimer = setTimeout(tick, 1000)
+      }
+      startBreath.addEventListener('click', () => {
+        breathing = true;
+        startBreath.hidden = true;
+        stopBreath.hidden = false;
+        beginPhase(0)
+      });
+      stopBreath.addEventListener('click', () => {
+        breathing = false;
+        clearTimeout(breathTimer);
+        orb.className = 'orb';
+        phaseLabel.textContent = 'Ready when you are';
+        startBreath.hidden = false;
+        stopBreath.hidden = true
+      });
+      // Drift thought animation
+      const thought = $('#thought-input'),
+        leaf = $('#leaf'),
+        ripple = $('#ripple');
+      $('#drift-button').addEventListener('click', () => {
+        const text = thought.value.trim();
+        if (!text) {
+          $('#drift-status').textContent = 'Add a word or thought first.';
+          thought.focus();
+          return
+        }
+        leaf.textContent = text;
+        leaf.classList.remove('drifting');
+        ripple.classList.remove('show');
+        void leaf.offsetWidth;
+        setTimeout(() => {
+          leaf.classList.add('drifting');
+          ripple.classList.add('show')
+        }, 150);
+        $('#drift-status').textContent = '';
+        setTimeout(() => {
+          leaf.textContent = '';
+          leaf.classList.remove('drifting');
+          thought.value = ''
+        }, 5300)
+      });
+      // 5-4-3-2-1 grounding walkthrough
+      const grounding = [
+        ['5 things you see', 'Notice colors, shapes, or a patch of light.'],
+        ['4 things you feel', 'Notice where your body meets the chair or floor.'],
+        ['3 things you hear', 'Listen for near sounds, then sounds farther away.'],
+        ['2 things you smell', 'Notice a scent, or the simple feeling of breathing.'],
+        ['1 thing you taste', 'Notice a lingering taste, or take a sip of water.']
+      ];
+      let groundIndex = 0;
+      const dots = $('#ground-dots');
+      grounding.forEach((_, i) => {
+        const d = document.createElement('i');
+        if (!i) d.classList.add('done');
+        dots.append(d)
+      });
+
+      function renderGround() {
+        const [title, copy] = grounding[groundIndex];
+        $('#ground-card').classList.add('fading');
+        setTimeout(() => {
+          $('#ground-count').textContent = title;
+          $('#ground-prompt').textContent = copy;
+          $('#ground-step').textContent = `Step ${groundIndex+1} of 5`;
+          $$('i', dots).forEach((d, i) => d.classList.toggle('done', i <= groundIndex));
+          $('#ground-back').disabled = groundIndex === 0;
+          $('#ground-next').textContent = groundIndex === 4 ? 'Begin again' : 'Next sense';
+          $('#ground-card').classList.remove('fading')
+        }, 250)
+      }
+      $('#ground-next').addEventListener('click', () => {
+        groundIndex = groundIndex === 4 ? 0 : groundIndex + 1;
+        renderGround()
+      });
+      $('#ground-back').addEventListener('click', () => {
+        if (groundIndex > 0) {
+          groundIndex--;
+          renderGround()
+        }
+      });
+      // Procedural ambient soundscape, synthesized locally with Web Audio.
+      const soundNames = ['rain', 'brown', 'ocean', 'hearth'];
+      let audio = null,
+        master = null,
+        noiseBuffer = null,
+        soundNodes = {},
+        muted = false;
+      const volumeValues = {
+        rain: 0,
+        brown: 0,
+        ocean: 0,
+        hearth: 0
+      };
+
+      function makeNoise(ctx) {
+        const buffer = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate),
+          data = buffer.getChannelData(0);
+        let brown = 0;
+        for (let i = 0; i < data.length; i++) {
+          const white = Math.random() * 2 - 1;
+          brown = (brown + .02 * white) / 1.02;
+          data[i] = brown * 3.5
+        }
+        return buffer
+      }
+
+      function ensureAudio() {
+        if (audio) {
+          if (audio.state === 'suspended') audio.resume();
+          return
+        }
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) {
+          $('#sound-status').textContent = 'Web Audio is not available in this browser.';
+          return
+        }
+        audio = new AC();
+        master = audio.createGain();
+        master.gain.value = 1;
+        master.connect(audio.destination);
+        noiseBuffer = makeNoise(audio);
+        soundNames.forEach(name => {
+          const source = audio.createBufferSource();
+          source.buffer = noiseBuffer;
+          source.loop = true;
+          const filter = audio.createBiquadFilter(),
+            gain = audio.createGain();
+          filter.type = 'lowpass';
+          filter.frequency.value = name === 'rain' ? 4200 : name === 'brown' ? 380 : name === 'ocean' ? 850 : 2200;
+          filter.Q.value = name === 'hearth' ? 1.8 : .35;
+          source.connect(filter);
+          filter.connect(gain);
+          gain.connect(master);
+          const state = {
+            source,
+            filter,
+            gain,
+            lfo: null,
+            lfoGain: null
+          };
+          if (name === 'ocean') {
+            const lfo = audio.createOscillator(),
+              lfoGain = audio.createGain();
+            lfo.type = 'sine';
+            lfo.frequency.value = .075;
+            lfoGain.gain.value = .19;
+            lfo.connect(lfoGain).connect(gain.gain);
+            lfo.start();
+            state.lfo = lfo;
+            state.lfoGain = lfoGain
+          }
+          source.start();
+          soundNodes[name] = state;
+          setVolume(name, volumeValues[name], true)
+        })
+      }
+
+      function setVolume(name, value, immediate = false) {
+        volumeValues[name] = Number(value);
+        const node = soundNodes[name];
+        if (!node || !audio) return;
+        const max = {
+          rain: .11,
+          brown: .20,
+          ocean: .16,
+          hearth: .075
+        } [name];
+        node.gain.gain.setTargetAtTime(muted ? 0 : max * volumeValues[name] / 100, audio.currentTime, immediate ? .01 : .35)
+      }
+      $$('[data-volume]').forEach(slider => slider.addEventListener('input', () => {
+        ensureAudio();
+        setVolume(slider.dataset.volume, slider.value);
+        const active = soundNames.some(n => volumeValues[n] > 0);
+        $('#sound-status').textContent = active && !muted ? 'A soft soundscape is playing' : 'All sounds are quiet'
+      }));
+      $('#mute-sounds').addEventListener('click', () => {
+        ensureAudio();
+        if (!audio) return;
+        muted = !muted;
+        master.gain.setTargetAtTime(muted ? 0 : 1, audio.currentTime, muted ? 1.8 : .9);
+        $('#mute-sounds').textContent = muted ? 'Bring sounds back' : 'Fade all out';
+        $('#sound-status').textContent = muted ? 'Fading into quiet' : soundNames.some(n => volumeValues[n] > 0) ? 'A soft soundscape is playing' : 'All sounds are quiet'
+      });
+      // Optional local-only journal saving.
+      const journal = $('#journal-text'),
+        journalStatus = $('#journal-status'),
+        prompts = ['What can safely wait until tomorrow?', 'What felt a little easier than expected today?', 'What would you like to leave outside the door tonight?', 'What is one small thing you want to remember?', 'Where did you find a moment of quiet?'];
+      try {
+        journal.value = localStorage.getItem('stillnessSanctuaryJournal') || ''
+      } catch (e) {}
+      $('#save-journal').addEventListener('click', () => {
+        try {
+          localStorage.setItem('stillnessSanctuaryJournal', journal.value);
+          journalStatus.textContent = 'Saved on this device.'
+        } catch (e) {
+          journalStatus.textContent = 'Saving isn’t available here; your text remains on this page.'
+        }
+      });
+      $('#clear-journal').addEventListener('click', () => {
+        journal.classList.add('fade');
+        setTimeout(() => {
+          journal.value = '';
+          journal.classList.remove('fade');
+          journalStatus.textContent = 'Released without saving.';
+          try {
+            localStorage.removeItem('stillnessSanctuaryJournal')
+          } catch (e) {}
+        }, 850)
+      });
+      $('#new-prompt').addEventListener('click', () => {
+        let next;
+        do {
+          next = Math.floor(Math.random() * prompts.length)
+        } while (prompts.length > 1 && $('#journal-prompt').dataset.index == next);
+        $('#journal-prompt').dataset.index = next;
+        $('#journal-prompt').textContent = prompts[next]
+      });
+      window.addEventListener('pagehide', () => {
+        clearTimeout(breathTimer);
+        if (audio && audio.state === 'running') audio.suspend()
+      });
+    })();
+
+  </script>
+</body>
+
+</html>
